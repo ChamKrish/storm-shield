@@ -5,12 +5,12 @@
  * and emergency contact card links.
  */
 
-import { describe, it, expect, cleanup, afterEach } from 'vitest';
-import { render, screen, cleanup as rtlCleanup } from '@testing-library/react';
+import { describe, it, expect, afterEach } from 'vitest';
+import { render, screen, cleanup } from '@testing-library/react';
 import TravelAdvisor from './TravelAdvisor';
 
 afterEach(() => {
-  rtlCleanup();
+  cleanup();
 });
 
 describe('TravelAdvisor Component', () => {
