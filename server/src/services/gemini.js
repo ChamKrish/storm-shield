@@ -29,7 +29,8 @@ export function getAIClient() {
 }
 
 /** Model configuration */
-const MODEL = 'gemini-3.5-flash';
+const PRIMARY_MODEL = 'gemini-3.5-flash';
+const FALLBACK_MODEL = 'gemini-3.1-flash-lite';
 
 /**
  * Generates a personalized monsoon preparedness plan using Gemini AI.
@@ -41,17 +42,32 @@ const MODEL = 'gemini-3.5-flash';
 export async function generateWithGemini(prompt) {
   const ai = getAIClient();
 
-  const response = await ai.models.generateContent({
-    model: MODEL,
-    contents: prompt,
-    config: {
-      responseMimeType: 'application/json',
-      temperature: 0.7,
-    },
-  });
-
-  const text = response.text;
-  return JSON.parse(text);
+  try {
+    const response = await ai.models.generateContent({
+      model: PRIMARY_MODEL,
+      contents: prompt,
+      config: {
+        responseMimeType: 'application/json',
+        temperature: 0.7,
+      },
+    });
+    return JSON.parse(response.text);
+  } catch (err) {
+    const errText = err.message || '';
+    if (errText.includes('429') || errText.includes('quota') || errText.includes('RESOURCE_EXHAUSTED')) {
+      console.warn('Primary model quota exceeded, falling back to gemini-3.1-flash-lite...');
+      const response = await ai.models.generateContent({
+        model: FALLBACK_MODEL,
+        contents: prompt,
+        config: {
+          responseMimeType: 'application/json',
+          temperature: 0.7,
+        },
+      });
+      return JSON.parse(response.text);
+    }
+    throw err;
+  }
 }
 
 /**
@@ -64,15 +80,30 @@ export async function generateWithGemini(prompt) {
 export async function chatWithGemini(prompt) {
   const ai = getAIClient();
 
-  const response = await ai.models.generateContent({
-    model: MODEL,
-    contents: prompt,
-    config: {
-      responseMimeType: 'application/json',
-      temperature: 0.8,
-    },
-  });
-
-  const text = response.text;
-  return JSON.parse(text);
+  try {
+    const response = await ai.models.generateContent({
+      model: PRIMARY_MODEL,
+      contents: prompt,
+      config: {
+        responseMimeType: 'application/json',
+        temperature: 0.8,
+      },
+    });
+    return JSON.parse(response.text);
+  } catch (err) {
+    const errText = err.message || '';
+    if (errText.includes('429') || errText.includes('quota') || errText.includes('RESOURCE_EXHAUSTED')) {
+      console.warn('Primary model quota exceeded, falling back to gemini-3.1-flash-lite...');
+      const response = await ai.models.generateContent({
+        model: FALLBACK_MODEL,
+        contents: prompt,
+        config: {
+          responseMimeType: 'application/json',
+          temperature: 0.8,
+        },
+      });
+      return JSON.parse(response.text);
+    }
+    throw err;
+  }
 }

@@ -115,7 +115,7 @@ export default function ProfileSetup({ onSubmit, isLoading, language, onLanguage
         <div className="form-group">
           <label htmlFor="healthConditions">
             <span className="label-icon">🏥</span>
-            {t.healthConditions}
+            {t.healthLabel}
             <span className="optional">{t.optional}</span>
           </label>
           <input
