@@ -1,0 +1,137 @@
+/* EmergencyKit Styles */
+
+.emergency-kit {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.kit-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.kit-header h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.total-cost {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  background: var(--bg-glass);
+  border: 1px solid var(--accent-primary);
+  border-radius: var(--radius-md);
+  padding: 8px 16px;
+  box-shadow: var(--shadow-glow);
+}
+
+.cost-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.cost-value {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--accent-primary);
+}
+
+/* Categories */
+.kit-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.kit-category {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+
+.category-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  text-transform: capitalize;
+}
+
+.kit-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kit-item {
+  padding: 12px 16px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-sm);
+  transition: all 0.2s;
+}
+
+.kit-item:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.item-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.item-name {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.item-cost {
+  font-weight: 700;
+  color: var(--accent-primary);
+  font-size: 0.9rem;
+}
+
+.substitute-toggle {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  cursor: pointer;
+  padding: 4px 0;
+  margin-top: 6px;
+  transition: color 0.2s;
+  font-family: var(--font-family);
+}
+
+.substitute-toggle:hover {
+  color: var(--accent-primary);
+}
+
+.substitute-info {
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: rgba(6, 182, 212, 0.1);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  border-left: 3px solid var(--accent-primary);
+}
+
+@media (max-width: 600px) {
+  .kit-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .total-cost {
+    align-items: flex-start;
+  }
+}
