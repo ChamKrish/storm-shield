@@ -70,7 +70,7 @@ export default function EmergencyKit({ kit }: EmergencyKitProps) {
                         className="substitute-toggle"
                         onClick={() => toggleSubstitute(globalIdx)}
                         aria-expanded={showSubstitutes.has(globalIdx)}
-                        aria-label={`Show substitute for ${item.name}`}
+                        aria-label={showSubstitutes.has(globalIdx) ? `Hide alternative for ${item.name}` : `Show alternative for ${item.name}`}
                       >
                         🔄 {showSubstitutes.has(globalIdx) ? 'Hide' : 'Show'} Alternative
                       </button>
