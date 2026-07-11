@@ -13,9 +13,10 @@ interface DashboardProps {
   language: Language;
   onLanguageChange: (lang: Language) => void;
   onReset: () => void;
+  isLoading?: boolean;
 }
 
-export default function Dashboard({ plan, profile, language, onLanguageChange, onReset }: DashboardProps) {
+export default function Dashboard({ plan, profile, language, onLanguageChange, onReset, isLoading }: DashboardProps) {
   const [activePhase, setActivePhase] = useState<PhaseKey>('before');
   const [activeTab, setActiveTab] = useState<'plan' | 'kit' | 'travel' | 'chat'>('plan');
   
@@ -78,7 +79,13 @@ export default function Dashboard({ plan, profile, language, onLanguageChange, o
       </nav>
 
       {/* Content */}
-      <main className="dashboard-content">
+      <main className="dashboard-content" style={{ position: 'relative' }}>
+        {isLoading && (
+          <div className="dashboard-loading-overlay">
+            <span className="spinner"></span>
+            <span>{language === 'hi' ? 'अनुवाद किया जा रहा है...' : 'Translating content...'}</span>
+          </div>
+        )}
         {activeTab === 'plan' && (
           <div className="plan-section">
             {/* Phase Selector */}

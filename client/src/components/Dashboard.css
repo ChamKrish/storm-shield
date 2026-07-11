@@ -145,6 +145,27 @@
   margin: 0 auto;
 }
 
+/* Loading Overlay */
+.dashboard-loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(11, 15, 25, 0.7);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  border-radius: var(--radius-lg);
+  z-index: 10;
+  color: var(--text-primary);
+  font-weight: 500;
+  font-size: 1rem;
+}
+
 /* Phase Selector */
 .phase-selector {
   display: flex;
