@@ -130,7 +130,12 @@ export default function App() {
     <div className="app">
       {view === 'profile' && (
         <>
-          <ProfileSetup onSubmit={generatePlan} isLoading={isLoading} />
+          <ProfileSetup
+            onSubmit={generatePlan}
+            isLoading={isLoading}
+            language={language}
+            onLanguageChange={handleLanguageChange}
+          />
           {error && (
             <div className="error-toast" role="alert">
               <span>⚠️ {error}</span>

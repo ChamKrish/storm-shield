@@ -1,21 +1,18 @@
-/**
- * ProfileSetup Component
- *
- * Step 1 of the StormShield flow. Collects user profile information
- * to generate a personalized monsoon preparedness plan.
- * Uses controlled form inputs with validation.
- */
-
 import { useState } from 'react';
-import type { UserProfile } from '../types';
+import type { UserProfile, Language } from '../types';
+import { TRANSLATIONS } from '../locales/translations';
 import './ProfileSetup.css';
 
 interface ProfileSetupProps {
   onSubmit: (profile: UserProfile) => void;
   isLoading: boolean;
+  language: Language;
+  onLanguageChange: (lang: Language) => void;
 }
 
-export default function ProfileSetup({ onSubmit, isLoading }: ProfileSetupProps) {
+export default function ProfileSetup({ onSubmit, isLoading, language, onLanguageChange }: ProfileSetupProps) {
+  const t = TRANSLATIONS[language];
+
   const [profile, setProfile] = useState<UserProfile>({
     location: '',
     housingType: 'upper_floor',
@@ -36,13 +33,29 @@ export default function ProfileSetup({ onSubmit, isLoading }: ProfileSetupProps)
 
   return (
     <div className="profile-setup">
+      {/* Onboarding Language Toggle */}
+      <div className="onboarding-lang-toggle">
+        <button
+          className={`lang-btn ${language === 'en' ? 'active' : ''}`}
+          onClick={() => onLanguageChange('en')}
+          aria-label="Switch to English"
+        >
+          EN
+        </button>
+        <button
+          className={`lang-btn ${language === 'hi' ? 'active' : ''}`}
+          onClick={() => onLanguageChange('hi')}
+          aria-label="Switch to Hindi"
+        >
+          हिं
+        </button>
+      </div>
+
       <div className="setup-header">
         <div className="setup-icon">🛡️</div>
-        <h1>StormShield</h1>
-        <p className="tagline">Your AI Monsoon Companion</p>
-        <p className="setup-description">
-          Tell us about your situation — we'll create a personalized monsoon safety plan in seconds.
-        </p>
+        <h1>{t.appName}</h1>
+        <p className="tagline">{t.tagline}</p>
+        <p className="setup-description">{t.setupDesc}</p>
       </div>
 
       <form onSubmit={handleSubmit} className="profile-form">
@@ -50,12 +63,12 @@ export default function ProfileSetup({ onSubmit, isLoading }: ProfileSetupProps)
         <div className="form-group">
           <label htmlFor="location">
             <span className="label-icon">📍</span>
-            Your City / Area
+            {t.cityLabel}
           </label>
           <input
             id="location"
             type="text"
-            placeholder="e.g., Mumbai, Andheri West"
+            placeholder={t.cityPlaceholder}
             value={profile.location}
             onChange={(e) => updateField('location', e.target.value)}
             required
@@ -67,7 +80,7 @@ export default function ProfileSetup({ onSubmit, isLoading }: ProfileSetupProps)
         <div className="form-group">
           <label htmlFor="housingType">
             <span className="label-icon">🏠</span>
-            Housing Type
+            {t.housingLabel}
           </label>
           <select
             id="housingType"
@@ -75,9 +88,9 @@ export default function ProfileSetup({ onSubmit, isLoading }: ProfileSetupProps)
             onChange={(e) => updateField('housingType', e.target.value as UserProfile['housingType'])}
             aria-label="Select your housing type"
           >
-            <option value="ground_floor">Ground Floor Apartment</option>
-            <option value="upper_floor">Upper Floor Apartment</option>
-            <option value="independent_house">Independent House</option>
+            <option value="ground_floor">{t.housingGround}</option>
+            <option value="upper_floor">{t.housingUpper}</option>
+            <option value="independent_house">{t.housingIndependent}</option>
           </select>
         </div>
 
@@ -85,12 +98,12 @@ export default function ProfileSetup({ onSubmit, isLoading }: ProfileSetupProps)
         <div className="form-group">
           <label htmlFor="familyMembers">
             <span className="label-icon">👨‍👩‍👧‍👦</span>
-            Family Composition
+            {t.familyLabel}
           </label>
           <input
             id="familyMembers"
             type="text"
-            placeholder="e.g., 2 adults, 1 elderly parent, 1 toddler, 1 pet dog"
+            placeholder={t.familyPlaceholder}
             value={profile.familyMembers}
             onChange={(e) => updateField('familyMembers', e.target.value)}
             required
@@ -102,13 +115,13 @@ export default function ProfileSetup({ onSubmit, isLoading }: ProfileSetupProps)
         <div className="form-group">
           <label htmlFor="healthConditions">
             <span className="label-icon">🏥</span>
-            Health Conditions
-            <span className="optional">(optional)</span>
+            {t.healthConditions}
+            <span className="optional">{t.optional}</span>
           </label>
           <input
             id="healthConditions"
             type="text"
-            placeholder="e.g., Asthma, mobility issues, allergies"
+            placeholder={t.healthPlaceholder}
             value={profile.healthConditions}
             onChange={(e) => updateField('healthConditions', e.target.value)}
           />
@@ -118,7 +131,7 @@ export default function ProfileSetup({ onSubmit, isLoading }: ProfileSetupProps)
         <div className="form-group">
           <label htmlFor="commuteMode">
             <span className="label-icon">🚗</span>
-            Primary Commute
+            {t.commuteLabel}
           </label>
           <select
             id="commuteMode"
@@ -126,10 +139,10 @@ export default function ProfileSetup({ onSubmit, isLoading }: ProfileSetupProps)
             onChange={(e) => updateField('commuteMode', e.target.value as UserProfile['commuteMode'])}
             aria-label="Select your primary commute mode"
           >
-            <option value="walk">🚶 Walk</option>
-            <option value="bike">🏍️ Bike / Two-wheeler</option>
-            <option value="car">🚗 Car</option>
-            <option value="public_transit">🚌 Public Transit (Bus/Train/Metro)</option>
+            <option value="walk">{t.commuteWalk}</option>
+            <option value="bike">{t.commuteBike}</option>
+            <option value="car">{t.commuteCar}</option>
+            <option value="public_transit">{t.commuteTransit}</option>
           </select>
         </div>
 
@@ -137,16 +150,16 @@ export default function ProfileSetup({ onSubmit, isLoading }: ProfileSetupProps)
           type="submit"
           className="submit-btn"
           disabled={isLoading || !profile.location.trim() || !profile.familyMembers.trim()}
-          aria-label="Generate your personalized monsoon safety plan"
+          aria-label={t.generateBtn}
         >
           {isLoading ? (
             <>
               <span className="spinner" aria-hidden="true"></span>
-              Generating Your Plan...
+              {t.generatingBtn}
             </>
           ) : (
             <>
-              🛡️ Generate My Safety Plan
+              {t.generateBtn}
             </>
           )}
         </button>

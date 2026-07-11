@@ -29,7 +29,7 @@ export function getAIClient() {
 }
 
 /** Model configuration */
-const MODEL = 'gemini-2.0-flash';
+const MODEL = 'gemini-3.5-flash';
 
 /**
  * Generates a personalized monsoon preparedness plan using Gemini AI.
