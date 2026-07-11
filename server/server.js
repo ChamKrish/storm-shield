@@ -27,7 +27,7 @@ app.use(express.json({ limit: '1mb' }));
 app.use('/api', apiRoutes);
 
 // --- Serve React Production Build ---
-const clientBuildPath = path.join(__dirname, '..', 'client', 'dist');
+const clientBuildPath = path.join(process.cwd(), 'client', 'dist');
 app.use(express.static(clientBuildPath));
 
 // SPA fallback: serve index.html for all non-API routes
