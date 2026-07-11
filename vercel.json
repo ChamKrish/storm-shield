@@ -19,6 +19,14 @@
       "destination": "server/server.js"
     },
     {
+      "source": "/assets/(.*)",
+      "destination": "client/assets/$1"
+    },
+    {
+      "source": "/favicon.ico",
+      "destination": "client/favicon.ico"
+    },
+    {
       "source": "/(.*)",
       "destination": "client/index.html"
     }
